@@ -1,54 +1,56 @@
-<script>
+<script setup>
+import { ref, computed, onMounted } from 'vue'
 import ItemList from './components/ItemList.vue'
 import MigrationMap from './components/MigrationMap.vue'
 import { loadItems } from './api.js'
 import { statusOf } from './utils.js'
 
-export default {
-  components: { ItemList, MigrationMap },
-  data: () => ({
-    items: [], query: '', filter: 'all', scenario: 'main', loading: false, error: '', selectedId: null,
-    scenarios: [
-      { id: 'main', label: 'Основной (items.json)' },
-      { id: 'empty_list', label: 'Пустой список (edge case)' },
-      { id: 'missing_optional', label: 'Нет поля active (edge case)' },
-      { id: 'broken', label: 'Ошибка загрузки' }
-    ],
-    filters: [
-      { id: 'all', label: 'Все' }, { id: 'active', label: 'Активные' },
-      { id: 'inactive', label: 'Неактивные' }, { id: 'unknown', label: 'Без статуса' }
-    ]
-  }),
-  computed: {
-    visibleItems() {
-      const q = this.query.trim().toLowerCase()
-      return this.items.filter(item =>
-        (this.filter === 'all' || statusOf(item) === this.filter) &&
-        (item.title || '').toLowerCase().includes(q))
-    },
-    activeCount() { return this.items.filter(item => statusOf(item) === 'active').length }
-  },
-  methods: {
-    async load() {
-      this.loading = true
-      this.error = ''
-      try {
-        this.items = await loadItems(this.scenario)
-      } catch (e) {
-        this.items = []
-        this.error = e.message
-      } finally {
-        this.loading = false
-      }
-    },
-    select(id) { this.selectedId = this.selectedId === id ? null : id },
-    toggle(id) {
-      const item = this.items.find(i => i.id === id)
-      if (item) item.active = item.active !== true
-    }
-  },
-  mounted() { this.load() }
+const items = ref([])
+const query = ref('')
+const filter = ref('all')
+const scenario = ref('main')
+const loading = ref(false)
+const error = ref('')
+const selectedId = ref(null)
+
+const scenarios = [
+  { id: 'main', label: 'Основной (items.json)' },
+  { id: 'empty_list', label: 'Пустой список (edge case)' },
+  { id: 'missing_optional', label: 'Нет поля active (edge case)' },
+  { id: 'broken', label: 'Ошибка загрузки' }
+]
+const filters = [
+  { id: 'all', label: 'Все' }, { id: 'active', label: 'Активные' },
+  { id: 'inactive', label: 'Неактивные' }, { id: 'unknown', label: 'Без статуса' }
+]
+
+const visibleItems = computed(() => {
+  const q = query.value.trim().toLowerCase()
+  return items.value.filter(item =>
+    (filter.value === 'all' || statusOf(item) === filter.value) &&
+    (item.title || '').toLowerCase().includes(q))
+})
+const activeCount = computed(() => items.value.filter(item => statusOf(item) === 'active').length)
+
+async function load() {
+  loading.value = true
+  error.value = ''
+  try {
+    items.value = await loadItems(scenario.value)
+  } catch (e) {
+    items.value = []
+    error.value = e.message
+  } finally {
+    loading.value = false
+  }
 }
+function select(id) { selectedId.value = selectedId.value === id ? null : id }
+function toggle(id) {
+  const item = items.value.find(i => i.id === id)
+  if (item) item.active = item.active !== true
+}
+
+onMounted(load)
 </script>
 
 <template>
