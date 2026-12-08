@@ -1,14 +1,12 @@
-<script>
+<script setup>
+import { computed } from 'vue'
 import { statusOf, statusLabels } from '../utils.js'
 
-export default {
-  props: { item: { type: Object, required: true }, selected: Boolean },
-  emits: ['select', 'toggle'],
-  computed: {
-    status() { return statusOf(this.item) },
-    label() { return statusLabels[this.status] }
-  }
-}
+const props = defineProps({ item: { type: Object, required: true }, selected: Boolean })
+defineEmits(['select', 'toggle'])
+
+const status = computed(() => statusOf(props.item))
+const label = computed(() => statusLabels[status.value])
 </script>
 
 <template>
