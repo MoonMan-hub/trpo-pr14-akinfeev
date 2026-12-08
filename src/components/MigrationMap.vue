@@ -1,16 +1,17 @@
-<script>
+<script setup>
+import { ref, onMounted } from 'vue'
 import { loadMigrationMap } from '../api.js'
 
-export default {
-  data: () => ({ rows: [], error: '' }),
-  async mounted() {
-    try {
-      this.rows = await loadMigrationMap()
-    } catch (e) {
-      this.error = e.message
-    }
+const rows = ref([])
+const error = ref('')
+
+onMounted(async () => {
+  try {
+    rows.value = await loadMigrationMap()
+  } catch (e) {
+    error.value = e.message
   }
-}
+})
 </script>
 
 <template>
