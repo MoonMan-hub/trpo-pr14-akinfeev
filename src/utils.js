@@ -10,8 +10,11 @@ export function filterItems(items, filter = 'all', query = '') {
   const q = query.trim().toLowerCase()
   return items.filter(item =>
     (filter === 'all' || statusOf(item) === filter) &&
-    item.title.toLowerCase().includes(q))
+    (item.title ?? '').toLowerCase().includes(q))
 }
+
+// Название для вывода: в данных его может не быть или оно может быть null
+export const titleOf = item => item.title || 'Без названия'
 
 export const statusLabels = { active: 'активен', inactive: 'неактивен', unknown: 'статус не указан' }
 
