@@ -21,6 +21,7 @@ async function getJson(name) {
 export async function loadItems(scenario) {
   if (scenario === 'main') return getJson('items.json')
   if (scenario === 'broken') return getJson('missing.json')
+  if (scenario === 'broken_items') return getJson('broken_items.json')
   const cases = await getJson('edge_cases.json')
   const found = cases.find(c => c.case === scenario)
   if (!found) throw new Error(`В edge_cases.json нет случая ${scenario}`)

@@ -11,12 +11,11 @@ export function useItems(scenario) {
   const loading = ref(false)
   const error = ref('')
 
-  const visibleItems = computed(() => {
+  function matches(item) {
     const q = query.value.trim().toLowerCase()
-    return items.value.filter(item =>
-      (filter.value === 'all' || statusOf(item) === filter.value) &&
-      (item.title || '').toLowerCase().includes(q))
-  })
+    return (filter.value === 'all' || statusOf(item) === filter.value) &&
+      item.title.toLowerCase().includes(q)
+  }
   const activeCount = computed(() => items.value.filter(item => statusOf(item) === 'active').length)
 
   async function load() {
@@ -37,5 +36,5 @@ export function useItems(scenario) {
     if (item) item.active = item.active !== true
   }
 
-  return { items, query, filter, loading, error, visibleItems, activeCount, load, toggleActive }
+  return { items, query, filter, loading, error, matches, activeCount, load, toggleActive }
 }
