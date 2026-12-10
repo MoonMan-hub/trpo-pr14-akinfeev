@@ -11,10 +11,11 @@ const label = computed(() => statusLabels[status.value])
 
 <template>
   <li class="row" :class="[status, { selected }]">
+    <span class="num">{{ String(item.id).padStart(2, '0') }}</span>
     <button class="pick" type="button" @click="$emit('select')">
-      <span class="title">{{ titleOf(item) }}</span>
+      <span class="title" :class="{ empty: !item.title }">{{ titleOf(item) }}</span>
       <span class="badge">{{ label }}</span>
     </button>
-    <button class="toggle" type="button" @click="$emit('toggle')">Сменить статус</button>
+    <button class="toggle" type="button" @click="$emit('toggle')">Сменить</button>
   </li>
 </template>
