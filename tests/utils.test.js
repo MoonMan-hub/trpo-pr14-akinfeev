@@ -1,8 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { filterItems, titleOf, parseCsv } from '../src/utils.js'
 
-const read = name => readFileSync(new URL(`../public/dataset/${name}`, import.meta.url), 'utf8')
+// npm test запускается из корня проекта; new URL(..., import.meta.url) в среде jsdom даёт неверный путь на Windows
+const read = name => readFileSync(resolve(process.cwd(), 'public/dataset', name), 'utf8')
 const items = [
   { id: 1, title: 'Vue guide', active: true },
   { id: 2, title: 'React', active: false },

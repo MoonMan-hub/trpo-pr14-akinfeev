@@ -63,7 +63,7 @@ npm run dev
 - Удалены неиспользуемые `MigrationMap.vue` и `migration_map.csv` из работы 13.
 
 ## Автоматические проверки
-- `npm test`: 7 проверок (Vitest, `@vue/test-utils`, jsdom): фильтр по запросу и статусу, устойчивость к `broken_items.json`, `titleOf`, чтение CSV, отсутствие мутации prop, запасное название, загрузка и ошибка в `useItems`.
+- `npm test`: 9 проверок (Vitest, `@vue/test-utils`, jsdom): фильтр по запросу и статусу, устойчивость к `broken_items.json`, `titleOf`, чтение CSV, отсутствие мутации prop, запасное название, загрузка и ошибка в `useItems`.
 - `npm run lint`: ESLint (recommended и vue essential). Исключение одно: имя корневого компонента `App` из одного слова.
 - `npm run build`: production-сборка Vite.
 
