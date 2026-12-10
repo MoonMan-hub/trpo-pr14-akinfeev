@@ -11,8 +11,8 @@ const emit = defineEmits(['select', 'toggle'])
 <template>
   <ul class="list">
     <ItemCard
-      v-for="(item, index) in items"
-      :key="index"
+      v-for="item in items"
+      :key="item.id"
       :item="item"
       :selected="item.id === selectedId"
       @select="emit('select', item.id)"
