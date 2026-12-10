@@ -15,6 +15,6 @@ const label = computed(() => statusLabels[status.value])
       <span class="title">{{ item.title }}</span>
       <span class="badge">{{ label }}</span>
     </button>
-    <button class="toggle" type="button" @click="item.active = item.active !== true">Сменить статус</button>
+    <button class="toggle" type="button" @click="$emit('toggle')">Сменить статус</button>
   </li>
 </template>
