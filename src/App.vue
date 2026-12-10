@@ -6,7 +6,7 @@ import { useItems } from './composables/useItems.js'
 
 const scenario = ref('main')
 const selectedId = ref(null)
-const { items, query, filter, loading, error, matches, activeCount, load, toggleActive: toggle } = useItems(scenario)
+const { items, query, filter, loading, error, visibleItems, activeCount, load, toggleActive: toggle } = useItems(scenario)
 
 const scenarios = [
   { id: 'main', label: 'Основной (items.json)' },
@@ -51,12 +51,12 @@ onMounted(load)
           >{{ f.label }}</button>
         </div>
       </header>
-      <p class="count" aria-live="polite">Показано {{ items.filter(matches).length }} из {{ items.length }}, активных: {{ activeCount }}</p>
+      <p class="count" aria-live="polite">Показано {{ visibleItems.length }} из {{ items.length }}, активных: {{ activeCount }}</p>
       <p v-if="loading" class="state">Загружаем данные…</p>
       <p v-else-if="error" class="state error" role="alert">{{ error }}<button type="button" @click="load">Повторить</button></p>
       <p v-else-if="!items.length" class="state">В этом наборе нет элементов. Выберите другой набор данных.</p>
-      <p v-else-if="!items.filter(matches).length" class="state">Ничего не найдено. Измените поиск или фильтр.</p>
-      <ItemList v-else :items="items.filter(matches)" :selected-id="selectedId" @select="select" @toggle="toggle" />
+      <p v-else-if="!visibleItems.length" class="state">Ничего не найдено. Измените поиск или фильтр.</p>
+      <ItemList v-else :items="visibleItems" :selected-id="selectedId" @select="select" @toggle="toggle" />
     </main>
   </div>
 </template>

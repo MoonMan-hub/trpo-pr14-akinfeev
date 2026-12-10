@@ -5,6 +5,14 @@ export function statusOf(item) {
   return 'unknown'
 }
 
+// Чистая функция фильтрации: её можно тестировать и вызывать из computed
+export function filterItems(items, filter = 'all', query = '') {
+  const q = query.trim().toLowerCase()
+  return items.filter(item =>
+    (filter === 'all' || statusOf(item) === filter) &&
+    item.title.toLowerCase().includes(q))
+}
+
 export const statusLabels = { active: 'активен', inactive: 'неактивен', unknown: 'статус не указан' }
 
 // migration_map.csv: разделитель «;», в начале файла может быть BOM

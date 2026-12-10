@@ -1,6 +1,6 @@
 import { ref, computed } from 'vue'
 import { loadItems } from '../api.js'
-import { statusOf } from '../utils.js'
+import { filterItems, statusOf } from '../utils.js'
 
 // Загрузка, фильтрация и состояния loading/error. Про HTML-разметку ничего не знает.
 // scenario — ref с названием набора данных, поэтому при смене набора load() берёт новое значение.
@@ -11,11 +11,7 @@ export function useItems(scenario) {
   const loading = ref(false)
   const error = ref('')
 
-  function matches(item) {
-    const q = query.value.trim().toLowerCase()
-    return (filter.value === 'all' || statusOf(item) === filter.value) &&
-      item.title.toLowerCase().includes(q)
-  }
+  const visibleItems = computed(() => filterItems(items.value, filter.value, query.value))
   const activeCount = computed(() => items.value.filter(item => statusOf(item) === 'active').length)
 
   async function load() {
@@ -36,5 +32,5 @@ export function useItems(scenario) {
     if (item) item.active = item.active !== true
   }
 
-  return { items, query, filter, loading, error, matches, activeCount, load, toggleActive }
+  return { items, query, filter, loading, error, visibleItems, activeCount, load, toggleActive }
 }
